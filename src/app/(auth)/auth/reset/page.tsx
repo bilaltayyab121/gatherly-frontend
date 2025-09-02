@@ -2,6 +2,7 @@
 
 import AuthForm from "@/components/auth/AuthForm";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
 export default function ResetPasswordPage() {
   const searchParams = useSearchParams();
@@ -19,7 +20,9 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center py-10">
-      <AuthForm mode="reset" token={token} />
+      <Suspense>
+        <AuthForm mode="reset" token={token} />
+      </Suspense>
     </div>
   );
 }
